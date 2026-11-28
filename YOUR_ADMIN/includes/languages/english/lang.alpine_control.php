@@ -1,0 +1,20 @@
+<?php
+return [
+    'HEADING_TITLE' => 'Alpine Template Control',
+    'TEXT_ALPINE_ADMIN_KICKER' => 'Catalog appearance and Alpine-specific options',
+    'TEXT_ALPINE_ADMIN_SAVED' => 'Alpine settings saved.',
+    'TEXT_ALPINE_ADMIN_GROUP' => 'Sections',
+    'TEXT_ALPINE_TAB_GENERAL' => 'General',
+    'TEXT_ALPINE_TAB_HEADER' => 'Header',
+    'TEXT_ALPINE_TAB_HOME' => 'Homepage',
+    'TEXT_ALPINE_TAB_SHOP' => 'Shop',
+    'TEXT_ALPINE_TAB_FOOTER' => 'Footer',
+    'TEXT_ALPINE_TAB_VERSION' => 'Version',
+    'TEXT_ALPINE_ADMIN_SAVE' => 'Save settings',
+    'TEXT_ALPINE_VERSION_LABEL' => 'Installed version',
+    'TEXT_ALPINE_VERSION_ABOUT' => 'Alpine for Zen Cart is built by <a href="https://zenexpert.com" target="_blank" rel="noopener noreferrer">ZenExpert</a>. The storefront design and CSS/JS theme assets are derived from Pixel Rocket\'s free Alpine Bootstrap 5 HTML ecommerce template (MIT).',
+    'TEXT_ALPINE_VERSION_SITE' => 'ZenExpert template website',
+    'TEXT_ALPINE_VERSION_CHANGELOG' => 'Changelog',
+    'TEXT_ALPINE_VERSION_CHANGELOG_URL' => 'https://zenexpert.com/zen-alpine-template#changelog',
+    'TEXT_ALPINE_VERSION_SITE_URL' => 'https://zenexpert.com/zen-alpine-template',
+];

@@ -1,0 +1,97 @@
+/**
+ * Alpine Icons - Bootstrap Icons subset (MIT)
+ * Only glyphs used by the Alpine template. Replaces Remix Icon.
+ * Font files: ../fonts/bootstrap-icons.woff2 (+ .woff fallback)
+ * License: ../fonts/BOOTSTRAP-ICONS-LICENSE.txt
+ */
+
+@font-face {
+  font-family: "bootstrap-icons";
+  src: url("../fonts/bootstrap-icons.woff2") format("woff2"),
+       url("../fonts/bootstrap-icons.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --theme-font-icon: "bootstrap-icons";
+  --theme-font-icon-style: normal;
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block;
+  font-family: bootstrap-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-lg { font-size: 1.3333em; line-height: .75em; vertical-align: -.0667em; }
+.bi-xl { font-size: 1.5em; line-height: .6666em; vertical-align: -.075em; }
+.bi-2x { font-size: 2em; }
+
+.bi-list::before { content: "\f479"; }
+.bi-search::before { content: "\f52a"; }
+.bi-person::before { content: "\f4e1"; }
+.bi-cart2::before { content: "\f243"; }
+.bi-facebook::before { content: "\f344"; }
+.bi-twitter-x::before { content: "\f8db"; }
+.bi-pinterest::before { content: "\f663"; }
+.bi-instagram::before { content: "\f437"; }
+.bi-youtube::before { content: "\f62b"; }
+.bi-truck::before { content: "\f5ea"; }
+.bi-sliders::before { content: "\f56b"; }
+.bi-question-circle::before { content: "\f505"; }
+.bi-arrow-repeat::before { content: "\f130"; }
+.bi-arrow-right::before { content: "\f138"; }
+.bi-arrow-left::before { content: "\f12f"; }
+.bi-chevron-right::before { content: "\f285"; }
+.bi-chevron-left::before { content: "\f284"; }
+.bi-chevron-down::before { content: "\f282"; }
+.bi-chevron-up::before { content: "\f286"; }
+.bi-x-circle::before { content: "\f623"; }
+.bi-box-arrow-up-right::before { content: "\f1c5"; }
+.bi-star-fill::before { content: "\f586"; }
+.bi-check::before { content: "\f26e"; }
+.bi-check-circle::before { content: "\f26b"; }
+.bi-geo-alt::before { content: "\f3e8"; }
+.bi-shield-lock::before { content: "\f538"; }
+.bi-plus::before { content: "\f4fe"; }
+.bi-dash::before { content: "\f2ea"; }
+
+/* Theme chrome that previously used Remix via --theme-font-icon */
+.accordion-button::after,
+.dropdown-toggle::after,
+.choices__list.form-control::after {
+  font-family: var(--theme-font-icon) !important;
+  font-style: var(--theme-font-icon-style);
+  content: "\f282" !important; /* chevron-down */
+}
+.accordion-button:not(.collapsed)::after,
+.dropdown-toggle.show::after {
+  content: "\f286" !important; /* chevron-up */
+  transform: none !important;
+  background-image: none !important;
+}
+.collapse-icon-chevron::before {
+  font-family: var(--theme-font-icon) !important;
+  content: "\f285" !important; /* chevron-right */
+}
+.collapse-icon-chevron[aria-expanded="true"]::before {
+  content: "\f282" !important; /* chevron-down */
+}
+.collapse-icon-plus::before {
+  font-family: var(--theme-font-icon) !important;
+  content: "\f4fe" !important; /* plus */
+}
+.collapse-icon-plus[aria-expanded="true"]::before {
+  content: "\f2ea" !important; /* dash */
+}
