@@ -346,8 +346,13 @@
   }
   .alpine-navbar .alpine-megamenu-list > li {
     break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
   }
-  
+  /* Firefox: flex children inside CSS columns can collapse to 1 column */
+  .alpine-navbar .alpine-megamenu-list .dropdown-item {
+    display: block;
+  }
   .alpine-navbar .alpine-megamenu-banner {
     display: flex;
     flex: 0 0 30%;
