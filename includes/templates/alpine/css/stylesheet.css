@@ -276,6 +276,117 @@
 .tpl_alpine .navbar.navbar-transparent + .alpine-main-home { padding-top: 0; }
 .tpl_alpine:not(.alpine-home) .navbar { position: relative; }
 
+/* alpine-mega-menu */
+@media (max-width: 991.98px) {
+  .alpine-navbar .dropdown-megamenu {
+    position: static !important;
+    float: none;
+    width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: .5rem 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .alpine-navbar .alpine-megamenu-shell,
+  .alpine-navbar .alpine-megamenu-main {
+    display: block;
+    width: 100%;
+  }
+  .alpine-navbar .alpine-megamenu-list {
+    columns: 1 !important;
+    margin: 0;
+    padding: 0;
+  }
+  .alpine-navbar .alpine-megamenu-list > li {
+    break-inside: avoid;
+  }
+  .alpine-navbar .alpine-megamenu-banner {
+    display: none !important;
+  }
+  .alpine-navbar .dropdown-megamenu .dropdown-item {
+    padding: .5rem 1rem;
+  }
+}
+@media (min-width: 992px) {
+  .alpine-navbar .navbar-nav > .nav-item.alpine-dropdown-mega {
+    position: relative;
+  }
+  .alpine-navbar .navbar-nav > .nav-item.alpine-dropdown-mega > .dropdown-megamenu {
+    top: 100% !important;
+    right: auto !important;
+    transform: none !important;
+    margin-top: 0 !important;
+    z-index: 1050;
+    max-width: none;
+    padding: 0 !important;
+    /* left + width set in jscript_template.php to match #navbarNavDropdown */
+  }
+  .alpine-navbar .alpine-megamenu-shell {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+  .alpine-navbar .alpine-megamenu-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 2rem 2.5rem;
+  }
+  .alpine-navbar .alpine-megamenu-main--with-banner {
+    flex: 1 1 70%;
+  }
+  .alpine-navbar .alpine-megamenu-list {
+    columns: 2;
+    column-gap: 2.5rem;
+    margin: 0;
+  }
+  .alpine-navbar .alpine-megamenu-list > li {
+    break-inside: avoid;
+  }
+  
+  .alpine-navbar .alpine-megamenu-banner {
+    display: flex;
+    flex: 0 0 30%;
+    max-width: 30%;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1.25rem;
+    border-left: 1px solid #e9eaea;
+  }
+  .alpine-navbar .alpine-megamenu-banner-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 100%;
+    text-align: center;
+  }
+  .alpine-navbar .alpine-megamenu-banner img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .alpine-navbar .alpine-megamenu-banner a {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .alpine-navbar .alpine-megamenu-banner-cta {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .alpine-navbar .alpine-megamenu-banner-cta .btn {
+    min-width: 8rem;
+  }
+}
 /* Header: brand | categories (wrap) | icons - single inline band on lg+ */
 .alpine-navbar.navbar {
   flex-wrap: nowrap;

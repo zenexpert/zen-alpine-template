@@ -8,7 +8,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 1 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -43,44 +43,47 @@ if (!empty($var_linksList) && is_array($var_linksList)) {
         $catUrl = zen_href_link(FILENAME_DEFAULT, 'cPath=' . (int)$cat['id']);
         if ($children) {
             $mega = count($children) > 6;
+            $megaBannerGroup = 'megamenu_' . (int)$cat['id'];
+            $megaBanner = $mega ? zen_banner_exists('dynamic', $megaBannerGroup) : false;
+            $hasMegaBanner = $mega && $megaBanner && !$megaBanner->EOF && (int)$megaBanner->RecordCount() > 0;
     ?>
-    <li class="nav-item me-lg-3 dropdown<?= $mega ? ' position-static' : '' ?>">
-      <a class="nav-link fw-bolder dropdown-toggle py-lg-3" href="<?= $catUrl ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <li class="nav-item me-lg-3 dropdown<?= $mega ? ' alpine-dropdown-mega' : '' ?>">
+      <a class="nav-link fw-bolder dropdown-toggle py-lg-3" href="<?= $catUrl ?>" role="button" data-bs-toggle="dropdown"<?= $mega ? ' data-bs-display="static"' : '' ?> aria-expanded="false">
         <?= zen_output_string_protected($cat['name']) ?>
       </a>
-      <?php if ($mega) {
-          $chunks = array_chunk($children, (int)ceil(max(1, count($children) / 2)));
-      ?>
+      <?php if ($mega) { ?>
       <div class="dropdown-menu dropdown-megamenu">
-        <div class="container">
-          <div class="row g-0">
-            <div class="col-12<?= !empty($cat['image']) ? ' col-lg-7' : '' ?>">
-              <div class="row py-lg-5">
-                <?php foreach ($chunks as $ci => $chunk) { ?>
-                <div class="col col-lg-6 mb-4 mb-lg-0">
-                  <?php if ($ci === 0) { ?>
-                  <p class="dropdown-heading mb-0"><?= zen_output_string_protected($cat['name']) ?></p>
-                  <?php } else { ?>
-                  <p class="dropdown-heading mb-0" aria-hidden="true">&nbsp;</p>
-                  <?php } ?>
-                  <ul class="list-unstyled">
-                    <?php foreach ($chunk as $child) { ?>
-                    <li class="dropdown-list-item"><a class="dropdown-item" href="<?= zen_href_link(FILENAME_DEFAULT, 'cPath=' . (int)$cat['id'] . '_' . (int)$child['id']) ?>"><?= zen_output_string_protected($child['name']) ?></a></li>
-                    <?php } ?>
-                    <?php if ($ci === count($chunks) - 1) { ?>
-                    <li class="dropdown-list-item"><a class="dropdown-item dropdown-link-all" href="<?= $catUrl ?>"><?= TEXT_ALPINE_VIEW_ALL ?></a></li>
-                    <?php } ?>
-                  </ul>
-                </div>
-                <?php } ?>
-              </div>
-            </div>
-            <?php if (!empty($cat['image'])) { ?>
-            <div class="d-none d-lg-block col-lg-5">
-              <div class="vw-50 h-100 bg-img-cover bg-pos-center-center position-absolute" style="background-image:url('<?= zen_output_string_protected(DIR_WS_IMAGES . $cat['image']) ?>')"></div>
-            </div>
-            <?php } ?>
+        <div class="alpine-megamenu-shell">
+          <div class="alpine-megamenu-main<?= $hasMegaBanner ? ' alpine-megamenu-main--with-banner' : '' ?>">
+            <ul class="alpine-megamenu-list list-unstyled mb-0">
+              <?php foreach ($children as $child) { ?>
+              <li><a class="dropdown-item" href="<?= zen_href_link(FILENAME_DEFAULT, 'cPath=' . (int)$cat['id'] . '_' . (int)$child['id']) ?>"><?= zen_output_string_protected($child['name']) ?></a></li>
+              <?php } ?>
+              <li class="alpine-megamenu-divider" role="presentation"><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="<?= $catUrl ?>"><?= TEXT_ALPINE_VIEW_ALL ?></a></li>
+            </ul>
           </div>
+          <?php if ($hasMegaBanner) {
+              $megaBannerUrl = trim((string)($megaBanner->fields['banners_url'] ?? ''));
+              $megaBannerCta = $megaBannerUrl !== '';
+              $megaBannerHref = $megaBannerCta
+                  ? zen_href_link(FILENAME_REDIRECT, 'action=banner&goto=' . (int)$megaBanner->fields['banners_id'])
+                  : '';
+              $megaBannerTarget = (!empty($megaBanner->fields['banners_open_new_windows']) && (string)$megaBanner->fields['banners_open_new_windows'] === '1')
+                  ? ' target="_blank" rel="noopener"'
+                  : '';
+          ?>
+          <div class="alpine-megamenu-banner">
+            <div class="alpine-megamenu-banner-inner w-100">
+              <?= zen_display_banner('static', $megaBanner) ?>
+              <?php if ($megaBannerCta) { ?>
+              <div class="alpine-megamenu-banner-cta">
+                <a class="btn btn-dark btn-sm" href="<?= zen_output_string_protected($megaBannerHref) ?>"<?= $megaBannerTarget ?>><?= TEXT_ALPINE_VIEW_MORE ?></a>
+              </div>
+              <?php } ?>
+            </div>
+          </div>
+          <?php } ?>
         </div>
       </div>
       <?php } else { ?>

@@ -104,5 +104,35 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.key === 'ArrowRight') show(index + 1);
     });
   })();
+  // Megamenu: stretch panel to full #navbarNavDropdown width while keeping
+  // top anchored under the hovered item (avoids multi-row hover gap).
+  (function () {
+    var menuRoot = document.getElementById('navbarNavDropdown');
+    if (!menuRoot) return;
+
+    var positionMega = function (li) {
+      var panel = li.querySelector(':scope > .dropdown-megamenu');
+      if (!panel) return;
+      if (window.innerWidth < 992) {
+        panel.style.left = '';
+        panel.style.width = '';
+        return;
+      }
+      var rootRect = menuRoot.getBoundingClientRect();
+      var liRect = li.getBoundingClientRect();
+      panel.style.left = (rootRect.left - liRect.left) + 'px';
+      panel.style.width = rootRect.width + 'px';
+    };
+
+    document.querySelectorAll('.alpine-dropdown-mega').forEach(function (li) {
+      li.addEventListener('mouseenter', function () { positionMega(li); });
+      li.addEventListener('focusin', function () { positionMega(li); });
+      li.addEventListener('shown.bs.dropdown', function () { positionMega(li); });
+    });
+
+    window.addEventListener('resize', function () {
+      document.querySelectorAll('.alpine-dropdown-mega.show').forEach(positionMega);
+    });
+  })();
 });
 </script>
