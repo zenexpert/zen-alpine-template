@@ -4,7 +4,7 @@
  *
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026-11-28 Modified in v2.2.2 $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 $
  */
 
 if (!defined('IS_ADMIN_FLAG')) {
@@ -21,6 +21,15 @@ function alpine_on($key)
 {
     $v = strtolower((string)alpine_cfg($key, 'true'));
     return in_array($v, ['true', '1', 'on', 'yes'], true);
+}
+
+/**
+ * Decode catalog text that may already contain HTML entities in database
+ * so later zen_output_string_protected() / zen_image() escape only once.
+ */
+function alpine_plain(?string $string): string
+{
+    return html_entity_decode((string)$string, ENT_QUOTES, CHARSET);
 }
 
 /**
@@ -107,6 +116,7 @@ function alpine_categories_by_parent(int $parentId): array
             ORDER BY c.sort_order, cd.categories_name";
     $out = [];
     foreach ($db->Execute($sql) as $row) {
+        $row['name'] = alpine_plain($row['name'] ?? '');
         $out[] = $row;
     }
     return $out;
@@ -340,6 +350,9 @@ function alpine_fetch_products($sql)
     global $db;
     $out = [];
     foreach ($db->Execute($sql) as $row) {
+        if (isset($row['products_name'])) {
+            $row['products_name'] = alpine_plain($row['products_name']);
+        }
         $out[] = $row;
     }
     return $out;
@@ -352,13 +365,15 @@ function alpine_fetch_products($sql)
 function alpine_product_card($p, array $opts = [])
 {
     $id = (int)$p['products_id'];
-    $name = zen_output_string_protected($p['products_name'] ?? '');
+    // Listing/Product rows may still carry entities; normalize before protect/image alt.
+    $nameRaw = alpine_plain($p['products_name'] ?? '');
+    $name = zen_output_string_protected($nameRaw);
     $link = zen_href_link(zen_get_info_page($id), 'products_id=' . $id);
     $imgFile = $p['products_image'] ?? '';
     if (strpos((string)$imgFile, '<img') !== false) {
         $img = $imgFile;
     } else {
-        $img = zen_image(DIR_WS_IMAGES . $imgFile, $name, IMAGE_PRODUCT_LISTING_WIDTH, IMAGE_PRODUCT_LISTING_HEIGHT, 'class="w-100 img-fluid position-relative z-index-10"');
+        $img = zen_image(DIR_WS_IMAGES . $imgFile, $nameRaw, IMAGE_PRODUCT_LISTING_WIDTH, IMAGE_PRODUCT_LISTING_HEIGHT, 'class="w-100 img-fluid position-relative z-index-10"');
     }
     $price = zen_get_products_display_price($id);
     $badge = '';

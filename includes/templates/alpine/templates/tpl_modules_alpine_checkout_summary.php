@@ -7,7 +7,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -17,7 +17,7 @@ if (!empty($_SESSION['cart']) && $_SESSION['cart']->count_contents() > 0) {
     foreach ($_SESSION['cart']->get_products() as $alpine_item) {
         $alpine_pid = (int)$alpine_item['id'];
         $alpine_summary[] = [
-            'name' => $alpine_item['name'],
+            'name' => alpine_plain($alpine_item['name'] ?? ''),
             'qty' => (int)$alpine_item['quantity'],
             'image' => DIR_WS_IMAGES . $alpine_item['image'],
             'href' => zen_href_link(zen_get_info_page($alpine_pid), 'products_id=' . $alpine_pid),
@@ -32,7 +32,7 @@ if (!empty($_SESSION['cart']) && $_SESSION['cart']->count_contents() > 0) {
             $alpine_file = (new Product($alpine_pid))->get('products_image') ?? '';
         }
         $alpine_summary[] = [
-            'name' => $alpine_item['name'],
+            'name' => alpine_plain($alpine_item['name'] ?? ''),
             'qty' => (int)$alpine_item['qty'],
             'image' => ($alpine_file !== '') ? DIR_WS_IMAGES . $alpine_file : '',
             'href' => zen_href_link(zen_get_info_page($alpine_pid), 'products_id=' . $alpine_pid),

@@ -7,7 +7,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -28,13 +28,14 @@ $alpine_cart_products = $_SESSION['cart']->get_products();
           $pid = (int)$item['id'];
           $link = zen_href_link(zen_get_info_page($pid), 'products_id=' . $pid);
           $remove = zen_href_link(FILENAME_SHOPPING_CART, 'action=remove_product&product_id=' . urlencode($item['id']));
+          $itemName = alpine_plain($item['name'] ?? '');
       ?>
       <div class="row mx-0 pb-3 mb-3 border-bottom align-items-center">
         <div class="col-4">
-          <a href="<?= $link ?>"><?= zen_image(DIR_WS_IMAGES . $item['image'], $item['name'], 80, 80, 'class="img-fluid"') ?></a>
+          <a href="<?= $link ?>"><?= zen_image(DIR_WS_IMAGES . $item['image'], $itemName, 80, 80, 'class="img-fluid"') ?></a>
         </div>
         <div class="col-8">
-          <a class="fw-bolder text-decoration-none d-block" href="<?= $link ?>"><?= zen_output_string_protected($item['name']) ?></a>
+          <a class="fw-bolder text-decoration-none d-block" href="<?= $link ?>"><?= zen_output_string_protected($itemName) ?></a>
           <p class="small mb-1"><?= (int)$item['quantity'] ?> x <?= $currencies->display_price($item['final_price'], zen_get_tax_rate($item['tax_class_id']), 1) ?></p>
           <a class="small" href="<?= $remove ?>"><?= TEXT_ALPINE_REMOVE ?></a>
         </div>

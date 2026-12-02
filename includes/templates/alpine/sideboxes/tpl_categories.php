@@ -15,7 +15,7 @@ for ($i = 0, $j = sizeof($box_categories_array); $i < $j; $i++) {
         $style = 'category-subs';
     }
     $current = !empty($box_categories_array[$i]['current']) ? ' current' : '';
-    $rawName = html_entity_decode(strip_tags((string)$box_categories_array[$i]['name']), ENT_QUOTES, CHARSET);
+    $rawName = alpine_plain(strip_tags((string)$box_categories_array[$i]['name']));
     $indent = substr_count($rawName, '|_');
     $catName = trim(str_replace(['|_', "\xc2\xa0", '&nbsp;'], '', $rawName));
     $padClass = $indent > 0 ? ' ps-' . min(5, $indent + 1) : '';

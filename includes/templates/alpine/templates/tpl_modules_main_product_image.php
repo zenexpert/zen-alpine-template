@@ -5,7 +5,7 @@
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -36,11 +36,12 @@ if (!empty($modal_images) && is_array($modal_images)) {
     }
 }
 $alpine_multi = count($alpine_slides) > 1;
+$alpine_image_name = alpine_plain($products_name ?? '');
 if ($alpine_slides === []) {
-    echo '<div class="bg-light p-5 text-center text-muted">' . zen_output_string_protected($products_name ?? '') . '</div>';
+    echo '<div class="bg-light p-5 text-center text-muted">' . zen_output_string_protected($alpine_image_name) . '</div>';
     return;
 }
-$alt = zen_output_string_protected($products_name ?? '');
+$alt = zen_output_string_protected($alpine_image_name);
 ?>
 <div class="row g-2 alpine-product-gallery" data-alpine-gallery>
 <?php if ($alpine_multi) { ?>

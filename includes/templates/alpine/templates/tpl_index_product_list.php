@@ -8,11 +8,12 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
 }
+$current_categories_name = alpine_plain($current_categories_name ?? '');
 ?>
 <div class="centerColumn" id="indexProductList">
   <h1 class="fw-bold mb-3" id="productListHeading"><?= zen_output_string_protected($current_categories_name) ?></h1>

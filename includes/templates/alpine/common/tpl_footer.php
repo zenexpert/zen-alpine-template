@@ -5,7 +5,7 @@
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
  */
  
 if (!defined('IS_ADMIN_FLAG')) {
@@ -44,7 +44,7 @@ if (!empty($var_linksList) && is_array($var_linksList)) {
         }
         $parsed = alpine_ezpage_href((string)$ezItem['link']);
         $alpine_footer_ezpages[] = [
-            'name' => (string)$ezItem['name'],
+            'name' => alpine_plain((string)$ezItem['name']),
             'href' => $parsed['href'],
             'new_window' => !empty($parsed['new_window']),
         ];

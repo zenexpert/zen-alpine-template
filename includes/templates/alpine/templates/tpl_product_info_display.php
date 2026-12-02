@@ -8,11 +8,14 @@
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Nov 26 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
 }
+// Only normalize fields that this template escapes on output (name is echoed raw like core).
+$products_model = alpine_plain($products_model ?? '');
+$manufacturers_name = alpine_plain($manufacturers_name ?? '');
 $alpine_tabs = [];
 if (alpine_on('TAB_DESCRIPTION')) {
     $alpine_tabs['details'] = TEXT_ALPINE_DESCRIPTION_TAB;
