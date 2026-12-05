@@ -4,7 +4,7 @@
  *
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 $
+ * @version $Id: ZenExpert 2026 Dec 5 Modified in v2.2.2 $
  */
 
 if (!defined('IS_ADMIN_FLAG')) {
@@ -30,6 +30,25 @@ function alpine_on($key)
 function alpine_plain(?string $string): string
 {
     return html_entity_decode((string)$string, ENT_QUOTES, CHARSET);
+}
+/**
+ * Resolve an image path to a browser URL.
+ * Image Handler sets medium/large to images/medium|large/... before those files exist;
+ * handle_image() (via zen_image) creates/caches them. Alpine galleries must not use the raw path.
+ */
+function alpine_image_src(string $src, string $alt = '', $width = '', $height = ''): string
+{
+    $src = trim($src);
+    if ($src === '') {
+        return '';
+    }
+    if (function_exists('handle_image')) {
+        $handled = handle_image($src, $alt, $width, $height, '');
+        if (is_array($handled) && !empty($handled[0])) {
+            return (string)$handled[0];
+        }
+    }
+    return $src;
 }
 
 /**
