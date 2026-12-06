@@ -8,7 +8,7 @@
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 6 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -120,6 +120,52 @@ $define_returns = zen_get_file_directory(DIR_WS_LANGUAGES . $_SESSION['language'
       </ul>
       <?php } ?>
 
+      <?php
+      // Build Alpine ATC markup, then pass through zen_get_buy_now_button() so
+      // sold-out / call-for-price / approval cases (and BISN via NOTIFY_ZEN_SOLD_OUT_IMAGE)
+      // can replace it while buyable products keep this template's
+      // qty stepper + styling unchanged.
+      //
+      // Stock UI follows Configuration -> Stock:
+      // - SHOW_PRODUCTS_SOLD_OUT_IMAGE = 1 -> sold-out control (+ BISN) when qty <= 0
+      // - SHOW_PRODUCTS_SOLD_OUT_IMAGE = 0 -> keep Alpine ATC even when qty <= 0
+      //   (allows add-to-cart when out of stock; STOCK_ALLOW_CHECKOUT is separate
+      //   and only applies later in cart/checkout).
+      $alpine_atc = '<input type="hidden" name="products_id" value="' . (int)$_GET['products_id'] . '">';
+      $alpine_atc .= '<div class="d-flex justify-content-between align-items-stretch gap-2 mt-3 alpine-atc-row">';
+      if ($alpine_show_qty) {
+          $alpine_atc .= '<div class="alpine-qty-stepper input-group flex-shrink-0" data-alpine-qty'
+              . ' data-min="' . zen_output_string_protected((string)$alpine_qty_min) . '"'
+              . (($alpine_qty_max > 0) ? ' data-max="' . (int)$alpine_qty_max . '"' : '')
+              . '>';
+          $alpine_atc .= '<button type="button" class="btn btn-outline-dark alpine-qty-btn alpine-qty-minus" aria-label="'
+              . zen_output_string_protected(TEXT_ALPINE_QTY_MINUS) . '">-</button>';
+          $alpine_atc .= zen_draw_input_field(
+              'cart_quantity',
+              (string)$alpine_qty_val,
+              'class="form-control text-center alpine-atc-qty-input" inputmode="numeric" min="'
+                  . (int)$alpine_qty_min . '"'
+                  . (($alpine_qty_max > 0) ? ' max="' . (int)$alpine_qty_max . '"' : '')
+                  . ' aria-label="' . zen_output_string_protected(TEXT_ALPINE_QTY) . '"'
+          );
+          $alpine_atc .= '<button type="button" class="btn btn-outline-dark alpine-qty-btn alpine-qty-plus" aria-label="'
+              . zen_output_string_protected(TEXT_ALPINE_QTY_PLUS) . '">+</button>';
+          $alpine_atc .= '</div>';
+      } else {
+          $alpine_atc .= '<input type="hidden" name="cart_quantity" value="1">';
+      }
+      $alpine_atc .= '<button type="submit" class="btn btn-dark btn-dark-chunky flex-grow-1 text-white alpine-atc-btn">'
+          . TEXT_ALPINE_ADD_TO_CART . '</button>';
+      $alpine_atc .= '</div>';
+      if ($alpine_show_qty) {
+          $alpine_atc .= zen_get_products_quantity_min_units_display((int)$_GET['products_id']);
+      }
+      $alpine_display_button = zen_get_buy_now_button((int)$_GET['products_id'], $alpine_atc);
+      $alpine_atc_is_buyable = ($alpine_display_button === $alpine_atc);
+      ?>
+      <?php if (CUSTOMERS_APPROVAL === '3' && TEXT_LOGIN_FOR_PRICE_BUTTON_REPLACE_SHOWROOM === '') { ?>
+        <?php /* showroom: no cart controls */ ?>
+      <?php } else { ?>
       <?= zen_draw_form('cart_quantity', zen_href_link(zen_get_info_page($_GET['products_id']), zen_get_all_get_params(['action']) . 'action=add_product', $request_type), 'post', 'enctype="multipart/form-data" id="addToCartForm"') ?>
       <?php if ($pr_attr->fields['total'] > 0) {
           require $template->get_template_dir('/tpl_modules_attributes.php', DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/tpl_modules_attributes.php';
@@ -132,21 +178,14 @@ $define_returns = zen_get_file_directory(DIR_WS_LANGUAGES . $_SESSION['language'
           }
       }
       ?>
-      <input type="hidden" name="products_id" value="<?= (int)$_GET['products_id'] ?>">
-      <div class="d-flex justify-content-between align-items-stretch gap-2 mt-3 alpine-atc-row">
-        <?php if ($alpine_show_qty) { ?>
-        <div class="alpine-qty-stepper input-group flex-shrink-0" data-alpine-qty data-min="<?= zen_output_string_protected((string)$alpine_qty_min) ?>"<?= ($alpine_qty_max > 0) ? ' data-max="' . (int)$alpine_qty_max . '"' : '' ?>>
-          <button type="button" class="btn btn-outline-dark alpine-qty-btn alpine-qty-minus" aria-label="<?= TEXT_ALPINE_QTY_MINUS ?>">-</button>
-          <?= zen_draw_input_field('cart_quantity', (string)$alpine_qty_val, 'class="form-control text-center alpine-atc-qty-input" inputmode="numeric" min="' . (int)$alpine_qty_min . '"' . (($alpine_qty_max > 0) ? ' max="' . (int)$alpine_qty_max . '"' : '') . ' aria-label="' . TEXT_ALPINE_QTY . '"') ?>
-          <button type="button" class="btn btn-outline-dark alpine-qty-btn alpine-qty-plus" aria-label="<?= TEXT_ALPINE_QTY_PLUS ?>">+</button>
-        </div>
-        <?php } else { ?>
-        <input type="hidden" name="cart_quantity" value="1">
-        <?php } ?>
-        <button type="submit" class="btn btn-dark btn-dark-chunky flex-grow-1 text-white alpine-atc-btn"><?= TEXT_ALPINE_ADD_TO_CART ?></button>
-      </div>
-      <?php if ($alpine_show_qty) echo zen_get_products_quantity_min_units_display((int)$_GET['products_id']); ?>
+      <?php if ($alpine_atc_is_buyable) {
+          echo $alpine_display_button;
+      } else {
+          // Sold-out / call-for-price / login - keep Alpine spacing; content from zen_get_buy_now_button (+ BISN).
+          echo '<div class="mt-3 alpine-atc-alt">' . $alpine_display_button . '</div>';
+      } ?>
       </form>
+      <?php } ?>
       <?php if (alpine_on('PRODUCT_SHARE')) { ?>
       <div class="my-4">
         <div class="d-flex align-items-center">
