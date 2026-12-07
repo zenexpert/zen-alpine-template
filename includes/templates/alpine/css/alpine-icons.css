@@ -66,6 +66,8 @@
 .bi-shield-lock::before { content: "\f538"; }
 .bi-plus::before { content: "\f4fe"; }
 .bi-dash::before { content: "\f2ea"; }
+.bi-eye::before { content: "\f341"; }
+.bi-eye-slash::before { content: "\f340"; }
 
 /* Theme chrome that previously used Remix via --theme-font-icon */
 .accordion-button::after,
