@@ -62,7 +62,7 @@ function alpine_require_tpl(string $file, array $vars = []): string
     if (!isset($template) || !is_object($template)) {
         return '';
     }
-    $path = $template->get_template_dir($file, DIR_WS_TEMPLATE, $current_page_base ?? 'index', 'objects') . '/' . $file;
+    $path = $template->get_template_dir($file, DIR_WS_TEMPLATE, $current_page_base ?? 'index', 'objects') . 'alpine_functions.php/' . $file;
     if (!is_file($path)) {
         return '';
     }

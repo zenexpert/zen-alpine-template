@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Template - Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f9f9f9;
+        }
+
+        main {
+            background-color: #fff;
+            padding: 2rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            position: relative;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        ul, ol {
+            margin-bottom: 1.5em;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5em;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+            color: #c7254e;
+        }
+
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f5f7fa;
+            font-weight: 600;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 1.5em 0;
+            padding: 0.5em 1em;
+            background-color: #f4f8fa;
+            color: #555;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #27ae60;
+            border-radius: 12px;
+        }
+
+        .back-to-top {
+            font-size: 14px;
+            font-weight: normal;
+            float: right;
+            text-decoration: none;
+            color: #3498db;
+            margin-top: 6px;
+        }
+
+        .back-to-top:hover {
+            text-decoration: underline;
+        }
+        .meta-header {
+            display: flex;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 1.5em 0;
+        }
+        .meta-left {
+            flex: 0 0 35%;
+            padding: 15px;
+            border-right: 1px solid #ddd;
+        }
+        .meta-right {
+            flex: 1;
+            padding: 15px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        @media (max-width: 768px) {
+            .meta-header {
+                flex-direction: column;
+            }
+            .meta-left {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main id="top">
+    <h1>Alpine Template</h1>
+
+    <div class="meta-header">
+        <div class="meta-left">
+            <strong>Version:</strong> 1.0.0<br>
+            <strong>Release Date:</strong> December 2026<br>
+            <strong>Platform:</strong> Zen Cart 2.2.2 (Zen Cart 2.x)<br>
+            <strong>Architecture:</strong> Bootstrap 5 Storefront Template + Admin Auto-Installer<br>
+            <strong>Author:</strong> Leonard, ZenExpert<br>
+            <strong>Contact:</strong> <a href="mailto:info@zenexpert.com">e-mail me</a> (considered as quote requests)
+        </div>
+        <div class="meta-right">
+            Thank you for downloading this template. Please note that this template is installed and used at your own risk. If you are unsure of how to complete the installation procedure documented below, please seek support in the official Forum section (keep in mind Forums are public and work on voluntary basis) or contact me for paid assistance. ZenExpert takes no responsibility for problems related to the installation or use of this template.
+        </div>
+    </div>
+
+    <p>Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pixel Rocket's free Alpine HTML ecommerce theme. It ships with a full set of catalog, account, cart, and checkout templates, a header mini-cart, homepage modules driven by Banner Manager, and a dedicated <strong>Tools &gt; Alpine Template</strong> control panel. Upload the files, log into Admin once, select Alpine as the active template, and configure appearance from the Tools menu - no core file edits required.</p>
+
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#enabling">Enabling the Template</a></li>
+        <li><a href="#admin-control">Admin Control Panel</a>
+            <ul>
+                <li><a href="#tab-general">General</a></li>
+                <li><a href="#tab-header">Header</a></li>
+                <li><a href="#tab-homepage">Homepage</a></li>
+                <li><a href="#tab-shop">Shop</a></li>
+                <li><a href="#tab-footer">Footer</a></li>
+                <li><a href="#tab-version">Version</a></li>
+            </ul>
+        </li>
+        <li><a href="#features-usage">Features &amp; Usage</a>
+            <ul>
+                <li><a href="#homepage-modules">Homepage Modules</a></li>
+                <li><a href="#banner-groups">Banner Manager Groups</a></li>
+                <li><a href="#header-nav">Header, Search &amp; Cart Offcanvas</a></li>
+                <li><a href="#product-pages">Product Pages &amp; Listings</a></li>
+                <li><a href="#checkout">Cart &amp; Checkout</a></li>
+                <li><a href="#footer-social">Footer, Socials &amp; Payment Icons</a></li>
+            </ul>
+        </li>
+        <li><a href="#customization">Customization</a></li>
+        <li><a href="#common-issues">Common Issues</a></li>
+        <li><a href="#sources-credits">Sources and Credits</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#license">License</a></li>
+    </ul>
+
+    <h2 id="installation">Installation <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>Alpine is a classic Zen Cart template drop-in (not an encapsulated <code>zc_plugins</code> plugin). An admin auto-installer registers the Tools menu entry and creates configuration keys, layout-box rows, and a newsletter table on first admin login.</p>
+    <ol>
+        <li>Backup your database and files.</li>
+        <li>Upload the package into your store, preserving paths:
+            <ul>
+                <li>Merge <code>includes/</code> into your catalog <code>includes/</code> directory.</li>
+                <li>Merge the contents of <code>YOUR_ADMIN/</code> into your <strong>renamed</strong> admin directory (whatever you named it during Zen Cart install).</li>
+            </ul>
+        </li>
+        <li>Log into Zen Cart Admin. The installer runs automatically and adds <strong>Tools &gt; Alpine Template</strong>.</li>
+        <li>Go to <strong>Tools &gt; Template Selection</strong> and select <strong>Alpine</strong>.</li>
+        <li>Open <strong>Tools &gt; Alpine Template</strong> and configure colors, modules, and icons.</li>
+        <li>Create Banner Manager groups for the homepage slideshow, promo banners, and Instagram gallery (see below).</li>
+    </ol>
+    <blockquote>
+        Settings live under <strong>Tools &gt; Alpine Template</strong> only. The installer creates a Configuration group named "Alpine Template" but keeps it hidden so you do not manage these keys from Configuration.
+    </blockquote>
+
+    <h2 id="enabling">Enabling the Template <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <ol>
+        <li>Admin login (triggers schema install / upgrade).</li>
+        <li><strong>Tools &gt; Template Selection</strong> &rarr; Alpine.</li>
+        <li><strong>Tools &gt; Alpine Template</strong> &rarr; set primary color, homepage modules, payment icons, social URLs.</li>
+        <li><strong>Tools &gt; Banner Manager</strong> &rarr; add banners to groups <code>alpine_slides</code>, <code>alpine_banners</code>, and <code>alpine_insta</code> (names are configurable).</li>
+        <li>Optionally create define pages <code>define_productinfo_delivery.php</code> and <code>define_productinfo_returns.php</code> for product Delivery / Returns tabs.</li>
+        <li>Assign Featured / Specials products as usual; adjust Layout Boxes for the <code>alpine</code> template if you use shop filters.</li>
+    </ol>
+
+    <h2 id="admin-control">Admin Control Panel <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>All Alpine-specific options are edited at <strong>Tools &gt; Alpine Template</strong> (<em>Alpine Template Control</em>). Changes are saved with CSRF protection and take effect on the next catalog page load.</p>
+
+    <h3 id="tab-general">General</h3>
+    <ul>
+        <li><strong>Primary Color:</strong> Accent color (default <code>#fc6229</code>). Applied as CSS variables <code>--alpine-primary</code> / <code>--bs-orange</code> for buttons, cart badge, and other accents.</li>
+        <li><strong>Phone / Address:</strong> Footer contact details (defaults from store telephone / address when installed).</li>
+        <li><strong>Payment Icons:</strong> Multi-select of footer SVG marks (Visa, Mastercard, PayPal, Amex, Apple Pay, Google Pay, Klarna, crypto options, and more).</li>
+    </ul>
+
+    <h3 id="tab-header">Header</h3>
+    <ul>
+        <li><strong>Header Search:</strong> Search icon opens a full-page search overlay.</li>
+        <li><strong>Cart Offcanvas:</strong> Bootstrap offcanvas mini-cart in the header (items, remove, subtotal, View cart / Checkout).</li>
+        <li><strong>Social URLs:</strong> Facebook, Instagram, X, Pinterest, YouTube. Full <code>https://</code> URLs; blank hides that icon. Used mainly by the footer social bar and Instagram profile link.</li>
+    </ul>
+
+    <h3 id="tab-homepage">Homepage</h3>
+    <ul>
+        <li><strong>Side Columns on Home:</strong> Off by default for a full-bleed marketing home.</li>
+        <li><strong>Slideshow:</strong> Enable/disable, banner group name, layout (<code>hero</code> under transparent navbar vs <code>below</code> header), width (<code>full</code> / <code>boxed</code>), prev/next controls, and pagination dots.</li>
+        <li><strong>Featured Products / Specials / Home Reviews:</strong> Toggle Alpine's home blocks (when on, matching core home centerboxes are skipped to avoid duplicates).</li>
+        <li><strong>Banner Group:</strong> Promo strip banners (image = background, HTML text = copy, URL = "View More").</li>
+        <li><strong>Instagram Feed:</strong> Footer gallery from a banner group, plus optional Instagram handle (username without <code>@</code>).</li>
+    </ul>
+
+    <h3 id="tab-shop">Shop</h3>
+    <ul>
+        <li><strong>Shop Filters:</strong> Category/search listings use Layout Boxes left/right columns; on mobile they appear in a Filters offcanvas.</li>
+        <li><strong>Product Listing Width:</strong> <code>full</code> (<code>container-fluid</code>) or <code>boxed</code>.</li>
+        <li><strong>Centerbox Button:</strong> <code>off</code>, <code>buy_now</code>, or <code>more_info</code> for home/new/featured/specials cards. Never shows a quantity field; buy-now falls back to more info when attributes are required.</li>
+        <li><strong>Disable Columns On:</strong> Comma-separated <code>main_page</code> values that force a single-column layout (product info, cart, checkout, account, contact, etc. by default).</li>
+        <li><strong>Product Tabs:</strong> Description, Reviews, Delivery, Returns.</li>
+        <li><strong>Product Share:</strong> Facebook / X / Pinterest share links on the product page.</li>
+    </ul>
+
+    <h3 id="tab-footer">Footer</h3>
+    <ul>
+        <li><strong>Footer Newsletter:</strong> Show or hide the newsletter signup form.</li>
+        <li><strong>Footer Social:</strong> Show or hide the social icon bar (icons still need URLs under Header).</li>
+    </ul>
+
+    <h3 id="tab-version">Version</h3>
+    <p>Read-only installed version, about text, and links to the ZenExpert template page and changelog.</p>
+
+    <h2 id="features-usage">Features &amp; Usage <a href="#top" class="back-to-top">&uarr; top</a></h2>
+
+    <h3 id="homepage-modules">Homepage Modules</h3>
+    <p>The home page (<code>tpl_index_default.php</code>) renders Alpine modules in a fixed order, then any remaining Zen Cart centerboxes from Layout Settings:</p>
+    <ol>
+        <li>Slideshow (Banner Manager)</li>
+        <li>Featured products (Swiper carousel + product cards)</li>
+        <li>Promo banners</li>
+        <li>Specials (Swiper)</li>
+        <li>Customer reviews (latest approved reviews + aggregate stats)</li>
+    </ol>
+    <p>Instagram tiles render in the footer when enabled. AOS fade animations and Swiper carousels are included in the theme bundles.</p>
+
+    <h3 id="banner-groups">Banner Manager Groups</h3>
+    <p>Zen Cart limits <code>banners_group</code> to <strong>15 characters</strong>. Defaults:</p>
+    <table>
+        <thead>
+            <tr><th>Purpose</th><th>Default group</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Home slideshow</td><td><code>alpine_slides</code></td><td>Hero or below-header; HTML <code>&lt;h1&gt;</code> is demoted to <code>&lt;h2&gt;</code> for a single page H1</td></tr>
+            <tr><td>Promo strip</td><td><code>alpine_banners</code></td><td>Image background, HTML text, URL for View More</td></tr>
+            <tr><td>Instagram gallery</td><td><code>alpine_insta</code></td><td>Footer; 5+ banners use a hero + grid layout</td></tr>
+            <tr><td>Category megamenu</td><td><code>megamenu_{id}</code></td><td>Optional; e.g. <code>megamenu_3</code> for category ID 3 (root categories with more than 6 children use a megamenu)</td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="header-nav">Header, Search &amp; Cart Offcanvas</h3>
+    <ul>
+        <li>Logo from <code>HEADER_LOGO_IMAGE</code>, or an SVG mark plus store name.</li>
+        <li>Root-category navbar with dropdowns; megamenu for large trees; Sale Items link; EZ-Pages header bar folded into an Information dropdown.</li>
+        <li>Transparent dark navbar on home when slideshow layout is <code>hero</code>.</li>
+        <li>Search overlay, account dropdown, mobile hamburger, and optional offcanvas cart.</li>
+        <li>Developers can hook <code>NOTIFY_ALPINE_CART_OFFCANVAS_BEFORE_FOOTER</code> to inject extras into the mini-cart footer.</li>
+    </ul>
+
+    <h3 id="product-pages">Product Pages &amp; Listings</h3>
+    <ul>
+        <li>Product cards with image, title, price, optional sale badge, and optional add-to-cart.</li>
+        <li>Product info: vertical Swiper thumbnails, lightbox, quantity stepper, chunky add-to-cart, sold-out / call-for-price via Zen Cart's buy-now helpers.</li>
+        <li>Tabs for Details, Reviews, Delivery, and Returns (Delivery/Returns content from language define pages).</li>
+        <li>Listing filters from Layout Boxes; mobile Filters drawer clones column HTML with unique DOM IDs.</li>
+        <li>Pagination via Alpine page-link markup.</li>
+    </ul>
+
+    <h3 id="checkout">Cart &amp; Checkout</h3>
+    <p>Custom templates cover shopping cart, shipping, payment, confirmation, and success, plus login, create account, account history, address book, contact, and search. Checkout uses a two-column layout with a sticky Order Summary module.</p>
+
+    <h3 id="footer-social">Footer, Socials &amp; Payment Icons</h3>
+    <ul>
+        <li>Social bar, Instagram gallery, support / delivery / returns infobar.</li>
+        <li>Shop links (root categories + New Arrivals), Company (EZ-Pages footer bar), Customer links.</li>
+        <li>Newsletter form, address/phone, copyright, and selected payment SVGs from <code>includes/templates/alpine/svgs/</code>.</li>
+    </ul>
+
+    <h2 id="customization">Customization <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <h3>CSS</h3>
+    <p>Load order: <code>libs.bundle.css</code> &rarr; <code>theme.bundle.css</code> &rarr; <code>alpine-icons.css</code> &rarr; inline primary-color variables &rarr; Zen Cart style discovery (<code>stylesheet.css</code>, page/language sheets, etc.). Prefer edits in <code>css/stylesheet.css</code> or a <code>site_specific_styles.php</code> override rather than rebuilding the Pixel Rocket bundles.</p>
+    <h3>JavaScript</h3>
+    <ul>
+        <li>jQuery 3.7.1 from CDN (falls back to <code>template_default</code> local copy).</li>
+        <li>End of body: <code>vendor.bundle.js</code>, <code>theme.bundle.js</code>.</li>
+        <li>Alpine behaviors in <code>jscript/jscript_template.php</code> (search overlay, qty stepper, lightbox, megamenu width).</li>
+    </ul>
+    <h3>Language</h3>
+    <p>Storefront strings: <code>includes/languages/english/extra_definitions/lang.alpine.php</code>. Admin UI: <code>YOUR_ADMIN/includes/languages/english/lang.alpine_control.php</code>.</p>
+    <h3>Template overrides</h3>
+    <p>Standard Zen Cart pattern: copy files under <code>includes/templates/alpine/</code>, or use language/html_includes define pages. Shared fragments live in <code>objects/</code> and are loaded via <code>alpine_require_tpl()</code>.</p>
+
+    <h2 id="common-issues">Common Issues <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <ul>
+        <li><strong>Slideshow / banners empty:</strong> Create banners in Banner Manager using the exact group name configured under Homepage (default <code>alpine_slides</code> / <code>alpine_banners</code>). Group names must be &le; 15 characters.</li>
+        <li><strong>Wrong admin folder:</strong> Files under <code>YOUR_ADMIN/</code> must land in your real admin directory name, not a folder literally named <code>YOUR_ADMIN</code>.</li>
+        <li><strong>Delivery / Returns tabs empty:</strong> Create <code>define_productinfo_delivery.php</code> and <code>define_productinfo_returns.php</code> under the language <code>html_includes</code> path.</li>
+        <li><strong>Side columns missing on listings:</strong> Enable Shop Filters and ensure Layout Boxes are assigned for the <code>alpine</code> template.</li>
+        <li><strong>Footer newsletter:</strong> The installer creates the <code>alpine_newsletter</code> table and the form posts to <code>action=alpine_subscribe</code>. A catalog action listener to persist subscriptions is not included in this package yet - leave the form disabled or wire a handler before relying on it in production.</li>
+    </ul>
+
+    <h2 id="sources-credits">Sources and Credits <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>Storefront design/CSS/JS theme assets are derived from Pixel Rocket's free <strong>Alpine</strong> Bootstrap 5 HTML ecommerce template (MIT). See <code>includes/templates/alpine/NOTICE</code> for the full MIT notice and upstream links. Bootstrap Icons (subset) are covered by <code>fonts/BOOTSTRAP-ICONS-LICENSE.txt</code>.</p>
+    <p>Bundled / referenced libraries include Swiper, AOS, SimpleBar, Bootstrap 5 behaviors (via theme/vendor bundles), jQuery, Google Fonts (Barlow), and payment brand SVGs for display only.</p>
+    <p>If you find this template useful, <a href="https://zenexpert.com/shop/donations/donation" target="_blank"><strong>please consider donating via PayPal</strong></a> to ensure it is supported and improved ($10 - $30 recommended).</p>
+
+    <h2 id="support">Support <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>This template comes with limited support. There is an official support thread on the public Forum, but keep in mind that support is on voluntary basis so you might have to wait a while before your question gets answered.</p>
+    <p>Please note that I don't provide support for this template via email for free. Any private support is considered commercial work and will be billed at my standard hourly rate.</p>
+    <p>Stay up-to-date: you can always find the most recent version <a href="https://zenexpert.com/zen-alpine-template" target="_blank">here</a>.</p>
+    <p>One question that is often asked - "will the template work with a new (future) version of Zen Cart?". Well, give me a minute to pull out my magic crystal ball and see what the future brings... There is no way to guarantee future compatibility, but I'll do my best to keep it compatible with future versions of Zen Cart. Built and tested against Zen Cart 2.2.2; earlier 2.x releases may work but are untested.</p>
+
+    <h2 id="license">License <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>Zen Cart PHP template and admin code is licensed under the GPL. Theme CSS/JS assets derived from Pixel Rocket Alpine remain under the MIT License as documented in <code>NOTICE</code>. Keep that notice when redistributing.</p>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 2rem 0;">
+    <p>Once again, thank you for downloading this file. As I said at the beginning, I'd be glad to help you if you have
+        any questions relating to this template. No guarantees, but I'll do my best to assist.</p>
+
+    <p>Regards,<br>Leonard</p>
+
+</main>
+
+</body>
+</html>

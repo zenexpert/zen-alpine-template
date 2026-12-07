@@ -73,7 +73,7 @@ if (!empty($var_linksList) && is_array($var_linksList)) {
   <?php if (alpine_on('INSTAGRAM')) {
       $alpine_instagram_footer = true;
       $tpl = 'tpl_modules_alpine_instagram.php';
-      $path = $template->get_template_dir($tpl, DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/' . $tpl;
+      $path = $template->get_template_dir($tpl, DIR_WS_TEMPLATE, $current_page_base, 'templates') . 'tpl_footer.php/' . $tpl;
       if (is_file($path)) {
           require $path;
       }

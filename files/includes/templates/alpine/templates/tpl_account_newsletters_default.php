@@ -20,7 +20,7 @@ if (!defined('IS_ADMIN_FLAG')) {
       echo $messageStack->output('newsletter');
   } ?>
   <div class="border rounded-3 p-4 p-md-5 bg-white">
-    <?= zen_draw_form('account_newsletter', zen_href_link(FILENAME_ACCOUNT_NEWSLETTERS, '', 'SSL'), 'post', 'class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
+    <?= tpl_account_newsletters_default . phpzen_draw_form('account_newsletter', zen_href_link(FILENAME_ACCOUNT_NEWSLETTERS, '', 'SSL'), 'post', 'class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
     <h2 class="h5 fw-bold mb-3"><?= MY_NEWSLETTERS_GENERAL_NEWSLETTER ?></h2>
     <label class="alpine-choice d-flex align-items-start gap-2 mb-4" for="newsletter">
       <?= zen_draw_checkbox_field('newsletter_general', '1', (($newsletter->fields['customers_newsletter'] == '1') ? true : false), 'id="newsletter" class="form-check-input mt-1"') ?>

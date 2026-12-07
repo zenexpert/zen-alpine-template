@@ -17,7 +17,7 @@ if (!defined('IS_ADMIN_FLAG')) {
 <section class="container py-4" id="searchDefault">
   <h1 class="fw-bold mb-4"><?= HEADING_TITLE_1 ?></h1>
   <?php if ($messageStack->size('search') > 0) echo $messageStack->output('search'); ?>
-  <?= zen_draw_form('search', zen_href_link(FILENAME_SEARCH_RESULT, '', $request_type, false), 'get', 'onsubmit="return check_form(this);" class="card p-4"') . zen_hide_session_id() ?>
+  <?= tpl_search_default . phpzen_draw_form('search', zen_href_link(FILENAME_SEARCH_RESULT, '', $request_type, false), 'get', 'onsubmit="return check_form(this);" class="card p-4"') . zen_hide_session_id() ?>
   <?= zen_draw_hidden_field('main_page', FILENAME_SEARCH_RESULT) ?>
   <div class="mb-3">
     <label class="form-label fw-bolder" for="search-keyword"><?= HEADING_SEARCH_CRITERIA ?></label>

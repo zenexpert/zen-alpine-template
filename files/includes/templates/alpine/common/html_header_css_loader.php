@@ -70,12 +70,12 @@ $value = '';
 foreach ($tmp_cats as $val) {
     $value .= $val;
     $ppfile = 'c_' . $value . '_children.css';
-    $perpagefile = $template->get_template_dir('^' . $ppfile, DIR_WS_TEMPLATE, $current_page_base, 'css') . '/' . $ppfile;
+    $perpagefile = $template->get_template_dir('^' . $ppfile, DIR_WS_TEMPLATE, $current_page_base, 'css') . 'html_header_css_loader.php/' . $ppfile;
     if (file_exists($perpagefile)) {
         echo '<link rel="stylesheet" href="' . $perpagefile . '">' . "\n";
     }
     $ppfile = $_SESSION['language'] . '_c_' . $value . '_children.css';
-    $perpagefile = $template->get_template_dir('^' . $ppfile, DIR_WS_TEMPLATE, $current_page_base, 'css') . '/' . $ppfile;
+    $perpagefile = $template->get_template_dir('^' . $ppfile, DIR_WS_TEMPLATE, $current_page_base, 'css') . 'html_header_css_loader.php/' . $ppfile;
     if (file_exists($perpagefile)) {
         echo '<link rel="stylesheet" href="' . $perpagefile . '">' . "\n";
     }
@@ -95,7 +95,7 @@ foreach ($directory_array as $value) {
  */
 $directory_array = $template->get_template_part($template->get_template_dir('^style.*\.php', DIR_WS_TEMPLATE, $current_page_base, 'css'), '/^style/', '.php');
 foreach ($directory_array as $value) {
-    require $template->get_template_dir('^' . $value, DIR_WS_TEMPLATE, $current_page_base, 'css') . '/' . $value;
+    require $template->get_template_dir('^' . $value, DIR_WS_TEMPLATE, $current_page_base, 'css') . 'html_header_css_loader.php/' . $value;
 }
 
 $user_styles = $template->get_template_dir('^site_specific_styles.php', DIR_WS_TEMPLATE, $current_page_base, 'css') . '/site_specific_styles.php';
