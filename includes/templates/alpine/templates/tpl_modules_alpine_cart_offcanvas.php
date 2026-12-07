@@ -7,7 +7,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Dec 2 Modified in v2.2.2 - Alpine template $
+ * @version $Id: ZenExpert 2026 Dec 6 Modified in v2.2.2 - Alpine template $
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -43,6 +43,12 @@ $alpine_cart_products = $_SESSION['cart']->get_products();
       <?php } ?>
     </div>
     <div class="border-top pt-3 mt-auto">
+<?php
+      // Optional extras (e.g. free-shipping bar)
+      $alpine_cart_offcanvas_extras = '';
+      $zco_notifier->notify('NOTIFY_ALPINE_CART_OFFCANVAS_BEFORE_FOOTER', $alpine_cart_products, $alpine_cart_offcanvas_extras);
+      echo $alpine_cart_offcanvas_extras;
+?>
       <div class="d-flex justify-content-between fw-bolder mb-3"><span><?= TEXT_ALPINE_SUBTOTAL ?></span><span><?= $currencies->format($_SESSION['cart']->show_total()) ?></span></div>
       <div class="d-grid gap-2">
         <a class="btn btn-outline-dark" href="<?= zen_href_link(FILENAME_SHOPPING_CART) ?>"><?= TEXT_ALPINE_VIEW_CART ?></a>
