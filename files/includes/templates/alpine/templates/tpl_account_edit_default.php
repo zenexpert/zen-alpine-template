@@ -20,7 +20,7 @@ if (!defined('IS_ADMIN_FLAG')) {
       echo $messageStack->output('account_edit');
   } ?>
   <div class="border rounded-3 p-4 p-md-5 bg-white">
-    <?= tpl_account_edit_default . phpzen_draw_form('account_edit', zen_href_link(FILENAME_ACCOUNT_EDIT, '', 'SSL'), 'post', 'onsubmit="return check_form(account_edit);" class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
+    <?= zen_draw_form('account_edit', zen_href_link(FILENAME_ACCOUNT_EDIT, '', 'SSL'), 'post', 'onsubmit="return check_form(account_edit);" class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
     <p class="small text-muted mb-4"><?= FORM_REQUIRED_INFORMATION ?></p>
 
     <?php if (ACCOUNT_GENDER == 'true') { ?>

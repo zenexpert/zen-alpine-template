@@ -26,7 +26,7 @@ foreach ($blocks as [$file, $key]) {
         continue;
     }
     $tpl = 'tpl_modules_alpine_' . $file . '.php';
-    $path = $template->get_template_dir($tpl, DIR_WS_TEMPLATE, $current_page_base, 'templates') . 'tpl_index_default.php/' . $tpl;
+    $path = $template->get_template_dir($tpl, DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/' . $tpl;
     if (is_file($path)) {
         require $path;
     }

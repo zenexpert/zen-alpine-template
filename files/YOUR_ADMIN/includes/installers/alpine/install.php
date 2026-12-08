@@ -1,6 +1,6 @@
 <?php
 /**
- * Alpine 1.0.0 baseline install - configuration group/keys, layout boxes, newsletter table.
+ * Alpine baseline install - configuration group/keys, layout boxes, newsletter table.
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -33,6 +33,7 @@ function alpine_installer_install_config_keys(): void
         ['ALPINE_CART_OFFCANVAS', 'CART OFFCANVAS', 'true', 'Bootstrap offcanvas mini-cart in the header.', $bool],
         ['ALPINE_HEADER_SEARCH', 'HEADER SEARCH', 'true', 'Search icon opens the search overlay.', $bool],
         ['ALPINE_FOOTER_NEWSLETTER', 'FOOTER NEWSLETTER', 'true', 'Newsletter signup in the footer.', $bool],
+        ['ALPINE_NEWSLETTER_DOUBLE_OPTIN', 'NEWSLETTER DOUBLE OPT-IN', 'true', 'Require email confirmation before a footer newsletter signup is marked subscribed. Recommended for GDPR / anti-spam compliance.', $bool],
         ['ALPINE_FOOTER_SOCIAL', 'FOOTER SOCIAL', 'true', 'Social icons in the footer.', $bool],
         ['ALPINE_SOCIAL_FACEBOOK', 'SOCIAL FACEBOOK', '', 'Full https URL. Blank hides the icon.', null],
         ['ALPINE_SOCIAL_INSTAGRAM', 'SOCIAL INSTAGRAM', '', 'Full https URL.', null],
@@ -100,12 +101,62 @@ function alpine_installer_install_newsletter_table(): void
         return;
     }
     $db->Execute(
-        "CREATE TABLE IF NOT EXISTS " . DB_PREFIX . "alpine_newsletter (
+        "CREATE TABLE IF NOT EXISTS " . TABLE_ALPINE_NEWSLETTER . " (
             subscriber_id int NOT NULL AUTO_INCREMENT,
             email_address varchar(255) NOT NULL,
+            status varchar(16) NOT NULL DEFAULT 'confirmed',
+            confirm_token varchar(64) DEFAULT NULL,
             date_added datetime NOT NULL,
+            date_confirmed datetime DEFAULT NULL,
             PRIMARY KEY (subscriber_id),
-            UNIQUE KEY idx_alpine_newsletter_email (email_address)
+            UNIQUE KEY idx_alpine_newsletter_email (email_address),
+            KEY idx_alpine_newsletter_token (confirm_token)
         )"
     );
+    // Idempotent column sync for installs that already had the 1.0.0 table shape.
+    alpine_installer_ensure_newsletter_columns(TABLE_ALPINE_NEWSLETTER);
+}
+
+/**
+ * Add double-opt-in columns when upgrading an existing alpine_newsletter table.
+ */
+function alpine_installer_ensure_newsletter_columns(string $table): void
+{
+    global $db;
+    $columns = [];
+    $cols = $db->Execute('SHOW COLUMNS FROM `' . str_replace('`', '``', $table) . '`');
+    while (!$cols->EOF) {
+        $columns[strtolower((string)$cols->fields['Field'])] = true;
+        $cols->MoveNext();
+    }
+    if (!isset($columns['status'])) {
+        $db->Execute(
+            "ALTER TABLE `" . str_replace('`', '``', $table) . "`
+             ADD COLUMN status varchar(16) NOT NULL DEFAULT 'confirmed' AFTER email_address"
+        );
+    }
+    if (!isset($columns['confirm_token'])) {
+        $db->Execute(
+            "ALTER TABLE `" . str_replace('`', '``', $table) . "`
+             ADD COLUMN confirm_token varchar(64) DEFAULT NULL AFTER status"
+        );
+    }
+    if (!isset($columns['date_confirmed'])) {
+        $db->Execute(
+            "ALTER TABLE `" . str_replace('`', '``', $table) . "`
+             ADD COLUMN date_confirmed datetime DEFAULT NULL AFTER date_added"
+        );
+    }
+    $indexes = [];
+    $idx = $db->Execute('SHOW INDEX FROM `' . str_replace('`', '``', $table) . '`');
+    while (!$idx->EOF) {
+        $indexes[strtolower((string)$idx->fields['Key_name'])] = true;
+        $idx->MoveNext();
+    }
+    if (!isset($indexes['idx_alpine_newsletter_token'])) {
+        $db->Execute(
+            "ALTER TABLE `" . str_replace('`', '``', $table) . "`
+             ADD KEY idx_alpine_newsletter_token (confirm_token)"
+        );
+    }
 }

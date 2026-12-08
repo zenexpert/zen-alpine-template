@@ -16,7 +16,7 @@ $alpineInstallerDir = dirname(__DIR__) . '/installers/alpine/';
 if (!is_file($alpineInstallerDir . '/alpine_installer.php')) {
     return;
 }
-$alpineInstallerDir = rtrim(str_replace('\\', '/', $alpineInstallerDir), '/') . 'init_alpine.php/';
+$alpineInstallerDir = rtrim(str_replace('\\', '/', $alpineInstallerDir), '/') . '/';
 
 require_once $alpineInstallerDir . 'alpine_installer.php';
 

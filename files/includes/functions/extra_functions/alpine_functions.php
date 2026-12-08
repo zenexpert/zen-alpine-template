@@ -4,7 +4,7 @@
  *
  * @copyright Copyright 2003-2025 Zen Cart Development Team
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: ZenExpert 2026 Dec 5 Modified in v2.2.2 $
+ * @version $Id: ZenExpert 2026 Dec 8 Modified in v2.2.2 $
  */
 
 if (!defined('IS_ADMIN_FLAG')) {
@@ -62,7 +62,7 @@ function alpine_require_tpl(string $file, array $vars = []): string
     if (!isset($template) || !is_object($template)) {
         return '';
     }
-    $path = $template->get_template_dir($file, DIR_WS_TEMPLATE, $current_page_base ?? 'index', 'objects') . 'alpine_functions.php/' . $file;
+    $path = $template->get_template_dir($file, DIR_WS_TEMPLATE, $current_page_base ?? 'index', 'objects') . '/' . $file;
     if (!is_file($path)) {
         return '';
     }
@@ -551,3 +551,69 @@ function alpine_page_links($split, array $opts = [])
     ];
     return alpine_require_tpl('tpl_alpine_page_links.php', compact('alpine_pager'));
 }
+
+
+function alpine_newsletter_double_optin_enabled(): bool
+{
+    return alpine_on('NEWSLETTER_DOUBLE_OPTIN');
+}
+
+/**
+ * Mirror subscription state onto matching customer accounts.
+ */
+function alpine_newsletter_sync_customer_flag(string $email, bool $subscribed = true): void
+{
+    global $db;
+    $email = trim($email);
+    if ($email === '' || !zen_validate_email($email)) {
+        return;
+    }
+    $db->Execute(
+        "UPDATE " . TABLE_CUSTOMERS . "
+         SET customers_newsletter = " . ($subscribed ? '1' : '0') . "
+         WHERE LOWER(customers_email_address) = '" . zen_db_input(strtolower($email)) . "'"
+    );
+}
+
+/**
+ * Send double-opt-in confirmation email with token link.
+ */
+function alpine_newsletter_send_confirm_email(string $email, string $token): bool
+{
+    $confirmUrl = zen_href_link(
+        FILENAME_DEFAULT,
+        'action=alpine_confirm_subscribe&token=' . rawurlencode($token),
+        'SSL'
+    );
+    $subject = sprintf(EMAIL_ALPINE_NEWSLETTER_CONFIRM_SUBJECT, STORE_NAME);
+    $safeUrl = zen_output_string_protected($confirmUrl);
+
+    $html = [
+        'EMAIL_SUBJECT' => $subject,
+        'EMAIL_MESSAGE_HTML' =>
+            '<p>' . EMAIL_ALPINE_NEWSLETTER_CONFIRM_INTRO . '</p>' .
+            '<p><a href="' . $safeUrl . '" class="btn">' . EMAIL_ALPINE_NEWSLETTER_CONFIRM_BUTTON . '</a></p>' .
+            '<p class="text-muted" style="font-size:13px;">' . EMAIL_ALPINE_NEWSLETTER_CONFIRM_IGNORE . '</p>' .
+            '<p class="text-muted" style="font-size:12px;word-break:break-all;">' . $safeUrl . '</p>',
+        'CONFIRM_URL' => $confirmUrl,
+        'CONFIRM_BUTTON' => EMAIL_ALPINE_NEWSLETTER_CONFIRM_BUTTON,
+        'CONFIRM_INTRO' => EMAIL_ALPINE_NEWSLETTER_CONFIRM_INTRO,
+        'CONFIRM_IGNORE' => EMAIL_ALPINE_NEWSLETTER_CONFIRM_IGNORE,
+    ];
+    $text =
+        EMAIL_ALPINE_NEWSLETTER_CONFIRM_INTRO . "\n\n" .
+        EMAIL_ALPINE_NEWSLETTER_CONFIRM_BUTTON . ":\n" . $confirmUrl . "\n\n" .
+        EMAIL_ALPINE_NEWSLETTER_CONFIRM_IGNORE . "\n";
+
+    return (bool)zen_mail(
+        $email,
+        $email,
+        $subject,
+        $text,
+        STORE_NAME,
+        EMAIL_FROM,
+        $html,
+        'alpine_newsletter_confirm'
+    );
+}
+

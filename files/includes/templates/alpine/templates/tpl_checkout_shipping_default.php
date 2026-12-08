@@ -17,7 +17,7 @@ if (!defined('IS_ADMIN_FLAG')) {
 <section class="alpine-checkout container py-4" id="checkoutShipping">
   <h1 class="h2 fw-bold mb-4"><?= HEADING_TITLE ?></h1>
   <?php if ($messageStack->size('checkout_shipping') > 0) echo $messageStack->output('checkout_shipping'); ?>
-  <?= tpl_checkout_shipping_default . phpzen_draw_form('checkout_address', zen_href_link(FILENAME_CHECKOUT_SHIPPING, '', 'SSL'), 'post', 'class="alpine-checkout-form"') . zen_draw_hidden_field('action', 'process') ?>
+  <?= zen_draw_form('checkout_address', zen_href_link(FILENAME_CHECKOUT_SHIPPING, '', 'SSL'), 'post', 'class="alpine-checkout-form"') . zen_draw_hidden_field('action', 'process') ?>
   <div class="row g-4 g-lg-5">
     <div class="col-lg-7">
       <div class="alpine-checkout-block border rounded-3 p-3 p-lg-4 mb-3">

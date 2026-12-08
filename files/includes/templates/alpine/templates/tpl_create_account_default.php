@@ -23,7 +23,7 @@ if (!defined('IS_ADMIN_FLAG')) {
           echo $messageStack->output('create_account');
       } ?>
       <div class="border rounded-3 p-4 p-md-5 bg-white">
-        <?= tpl_create_account_default . phpzen_draw_form('createAccountForm', zen_href_link(FILENAME_CREATE_ACCOUNT, '', 'SSL'), 'post', 'onsubmit="return check_form(createAccountForm);" id="createAccountForm" class="alpine-form"') . zen_draw_hidden_field('action', 'process') . zen_draw_hidden_field('email_pref_html', 'email_format') ?>
+        <?= zen_draw_form('createAccountForm', zen_href_link(FILENAME_CREATE_ACCOUNT, '', 'SSL'), 'post', 'onsubmit="return check_form(createAccountForm);" id="createAccountForm" class="alpine-form"') . zen_draw_hidden_field('action', 'process') . zen_draw_hidden_field('email_pref_html', 'email_format') ?>
         <?php require $template->get_template_dir('tpl_modules_create_account.php', DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/tpl_modules_create_account.php'; ?>
         <button type="submit" class="btn btn-dark btn-dark-chunky text-white w-100 mt-3"><?= BUTTON_SUBMIT_ALT ?></button>
         </form>

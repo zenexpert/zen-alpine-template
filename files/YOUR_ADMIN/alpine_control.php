@@ -75,7 +75,12 @@ $alpine_tabs = [
     ],
     'footer' => [
         'label' => TEXT_ALPINE_TAB_FOOTER,
-        'keys' => ['ALPINE_FOOTER_NEWSLETTER', 'ALPINE_FOOTER_SOCIAL'],
+        'keys' => ['ALPINE_FOOTER_SOCIAL'],
+    ],
+    'newsletter' => [
+        'label' => TEXT_ALPINE_TAB_NEWSLETTER,
+        'keys' => ['ALPINE_FOOTER_NEWSLETTER', 'ALPINE_NEWSLETTER_DOUBLE_OPTIN'],
+        'subscribers' => true,
     ],
     'version' => [
         'label' => TEXT_ALPINE_TAB_VERSION,
@@ -89,6 +94,7 @@ if (!isset($alpine_tabs[$tab])) {
     $tab = 'general';
 }
 $alpine_tab_is_info = !empty($alpine_tabs[$tab]['info']);
+$alpine_tab_has_subscribers = !empty($alpine_tabs[$tab]['subscribers']);
 
 $rows = $db->Execute(
     "SELECT configuration_id, configuration_key, configuration_title, configuration_value, configuration_description, set_function
@@ -116,11 +122,29 @@ foreach (array_keys($settings) as $key) {
 }
 
 if (
-    !$alpine_tab_is_info
-    && $_SERVER['REQUEST_METHOD'] === 'POST'
+    $_SERVER['REQUEST_METHOD'] === 'POST'
     && isset($_POST['securityToken'])
     && $_POST['securityToken'] === $_SESSION['securityToken']
 ) {
+    $newsletterAction = (string)($_POST['newsletter_action'] ?? '');
+    if ($tab === 'newsletter' && $newsletterAction === 'delete') {
+        $subscriberId = (int)($_POST['subscriber_id'] ?? 0);
+        if ($subscriberId > 0) {
+            $existing = $db->Execute(
+                "SELECT email_address FROM " . TABLE_ALPINE_NEWSLETTER . "
+                 WHERE subscriber_id = " . $subscriberId . " LIMIT 1"
+            );
+            if (!$existing->EOF) {
+                $db->Execute(
+                    "DELETE FROM " . TABLE_ALPINE_NEWSLETTER . "
+                     WHERE subscriber_id = " . $subscriberId . " LIMIT 1"
+                );
+                $messageStack->add_session(TEXT_ALPINE_NEWSLETTER_DELETED, 'success');
+            }
+        }
+        zen_redirect(zen_href_link(FILENAME_ALPINE_CONTROL, 'tab=newsletter'));
+    }
+    if (!$alpine_tab_is_info) {
     foreach ($alpine_tabs[$tab]['keys'] as $key) {
         if (!isset($settings[$key]) || $key === 'ALPINE_TEMPLATE_VERSION') {
             continue;
@@ -147,6 +171,25 @@ if (
     }
     $messageStack->add_session(TEXT_ALPINE_ADMIN_SAVED, 'success');
     zen_redirect(zen_href_link(FILENAME_ALPINE_CONTROL, 'tab=' . $tab));
+    }
+}
+$alpine_subscribers = [];
+if ($alpine_tab_has_subscribers) {
+    $tableCheck = $db->Execute(
+        "SHOW TABLES LIKE '" . zen_db_input(TABLE_ALPINE_NEWSLETTER) . "'"
+    );
+    if (!$tableCheck->EOF) {
+        $subs = $db->Execute(
+            "SELECT subscriber_id, email_address, status, date_added, date_confirmed
+             FROM " . TABLE_ALPINE_NEWSLETTER . "
+             ORDER BY date_added DESC, subscriber_id DESC
+             LIMIT 200"
+        );
+        while (!$subs->EOF) {
+            $alpine_subscribers[] = $subs->fields;
+            $subs->MoveNext();
+        }
+    }
 }
 ?>
 <!doctype html>
@@ -178,6 +221,15 @@ if (
 .alpine-version-about { max-width: 40rem; line-height: 1.55; color: #444; margin-bottom: 1.25rem; }
 .alpine-version-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
 .alpine-version-links a { font-weight: 600; }
+.alpine-subscribers { margin-top: 28px; }
+.alpine-subscribers h2 { font-size: 1rem; font-weight: 700; margin: 0 0 12px; }
+.alpine-subscribers table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.alpine-subscribers th, .alpine-subscribers td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+.alpine-subscribers th { color: #696e73; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+.alpine-status { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+.alpine-status-confirmed { background: #e8f6ee; color: #146c2e; }
+.alpine-status-pending { background: #fff4e5; color: #9a5b00; }
+.alpine-sub-delete { background: transparent; border: 1px solid #e9e9e9; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #9a1f1f; }
 </style>
 </head>
 <body>
@@ -289,6 +341,51 @@ if (
         <?php } ?>
         <button type="submit" class="alpine-save"><?php echo TEXT_ALPINE_ADMIN_SAVE; ?></button>
       </form>
+        <?php if ($alpine_tab_has_subscribers) { ?>
+        <div class="alpine-subscribers">
+          <h2><?php echo TEXT_ALPINE_NEWSLETTER_SUBSCRIBERS; ?></h2>
+          <?php if ($alpine_subscribers === []) { ?>
+          <p class="text-muted mb-0"><?php echo TEXT_ALPINE_NEWSLETTER_NONE; ?></p>
+          <?php } else { ?>
+          <table>
+            <thead>
+              <tr>
+                <th><?php echo TEXT_ALPINE_NEWSLETTER_EMAIL; ?></th>
+                <th><?php echo TEXT_ALPINE_NEWSLETTER_STATUS; ?></th>
+                <th><?php echo TEXT_ALPINE_NEWSLETTER_ADDED; ?></th>
+                <th><?php echo TEXT_ALPINE_NEWSLETTER_CONFIRMED; ?></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($alpine_subscribers as $sub) {
+                  $status = strtolower((string)($sub['status'] ?? 'confirmed'));
+                  $statusLabel = $status === 'pending'
+                      ? TEXT_ALPINE_NEWSLETTER_STATUS_PENDING
+                      : TEXT_ALPINE_NEWSLETTER_STATUS_CONFIRMED;
+                  $statusClass = $status === 'pending' ? 'alpine-status-pending' : 'alpine-status-confirmed';
+                  ?>
+              <tr>
+                <td><?php echo htmlspecialchars((string)$sub['email_address'], ENT_QUOTES, CHARSET); ?></td>
+                <td><span class="alpine-status <?php echo $statusClass; ?>"><?php echo $statusLabel; ?></span></td>
+                <td><?php echo htmlspecialchars((string)($sub['date_added'] ?? ''), ENT_QUOTES, CHARSET); ?></td>
+                <td><?php echo htmlspecialchars((string)($sub['date_confirmed'] ?? '—'), ENT_QUOTES, CHARSET); ?></td>
+                <td>
+                  <?php echo zen_draw_form('alpine_newsletter_delete_' . (int)$sub['subscriber_id'], FILENAME_ALPINE_CONTROL, 'tab=newsletter', 'post'); ?>
+                    <?php echo zen_draw_hidden_field('securityToken', $_SESSION['securityToken']); ?>
+                    <?php echo zen_draw_hidden_field('tab', 'newsletter'); ?>
+                    <?php echo zen_draw_hidden_field('newsletter_action', 'delete'); ?>
+                    <?php echo zen_draw_hidden_field('subscriber_id', (string)(int)$sub['subscriber_id']); ?>
+                    <button type="submit" class="alpine-sub-delete" onclick="return confirm('<?php echo zen_output_string_protected(TEXT_ALPINE_NEWSLETTER_DELETE_CONFIRM); ?>');"><?php echo TEXT_ALPINE_NEWSLETTER_DELETE; ?></button>
+                  </form>
+                </td>
+              </tr>
+              <?php } ?>
+            </tbody>
+          </table>
+          <?php } ?>
+        </div>
+        <?php } ?>
         <?php } ?>
       </div>
     </main>

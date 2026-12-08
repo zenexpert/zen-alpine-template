@@ -20,7 +20,7 @@ if (!defined('IS_ADMIN_FLAG')) {
       echo $messageStack->output('account_password');
   } ?>
   <div class="border rounded-3 p-4 p-md-5 bg-white">
-    <?= tpl_account_password_default . phpzen_draw_form('account_password', zen_href_link(FILENAME_ACCOUNT_PASSWORD, '', 'SSL'), 'post', 'onsubmit="return check_form(account_password);" class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
+    <?= zen_draw_form('account_password', zen_href_link(FILENAME_ACCOUNT_PASSWORD, '', 'SSL'), 'post', 'onsubmit="return check_form(account_password);" class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
     <p class="small text-muted mb-4"><?= FORM_REQUIRED_INFORMATION ?></p>
 
     <div class="mb-3">

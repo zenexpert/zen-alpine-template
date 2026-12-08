@@ -158,7 +158,7 @@
 
     <div class="meta-header">
         <div class="meta-left">
-            <strong>Version:</strong> 1.0.0<br>
+            <strong>Version:</strong> 1.0.1<br>
             <strong>Release Date:</strong> December 2026<br>
             <strong>Platform:</strong> Zen Cart 2.2.2 (Zen Cart 2.x)<br>
             <strong>Architecture:</strong> Bootstrap 5 Storefront Template + Admin Auto-Installer<br>
@@ -170,7 +170,7 @@
         </div>
     </div>
 
-    <p>Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pixel Rocket's free Alpine HTML ecommerce theme. It ships with a full set of catalog, account, cart, and checkout templates, a header mini-cart, homepage modules driven by Banner Manager, and a dedicated <strong>Tools &gt; Alpine Template</strong> control panel. Upload the files, log into Admin once, select Alpine as the active template, and configure appearance from the Tools menu - no core file edits required.</p>
+    <p>Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pixel Rocket's free Alpine HTML ecommerce theme. It ships with a full set of catalog, account, cart, and checkout templates, a header mini-cart, homepage modules driven by Banner Manager, a footer newsletter with optional double opt-in, and a dedicated <strong>Tools &gt; Alpine Template</strong> control panel. Upload the files, log into Admin once, select Alpine as the active template, and configure appearance from the Tools menu - no core file edits required.</p>
 
     <h2>Table of Contents</h2>
     <ul>
@@ -183,6 +183,7 @@
                 <li><a href="#tab-homepage">Homepage</a></li>
                 <li><a href="#tab-shop">Shop</a></li>
                 <li><a href="#tab-footer">Footer</a></li>
+                <li><a href="#tab-newsletter">Newsletter</a></li>
                 <li><a href="#tab-version">Version</a></li>
             </ul>
         </li>
@@ -193,6 +194,7 @@
                 <li><a href="#header-nav">Header, Search &amp; Cart Offcanvas</a></li>
                 <li><a href="#product-pages">Product Pages &amp; Listings</a></li>
                 <li><a href="#checkout">Cart &amp; Checkout</a></li>
+                <li><a href="#footer-newsletter">Footer Newsletter</a></li>
                 <li><a href="#footer-social">Footer, Socials &amp; Payment Icons</a></li>
             </ul>
         </li>
@@ -204,18 +206,19 @@
     </ul>
 
     <h2 id="installation">Installation <a href="#top" class="back-to-top">&uarr; top</a></h2>
-    <p>Alpine is a classic Zen Cart template drop-in (not an encapsulated <code>zc_plugins</code> plugin). An admin auto-installer registers the Tools menu entry and creates configuration keys, layout-box rows, and a newsletter table on first admin login.</p>
+    <p>Alpine is a classic Zen Cart template drop-in (not an encapsulated <code>zc_plugins</code> plugin). An admin auto-installer registers the Tools menu entry and creates configuration keys, layout-box rows, and the newsletter table on first admin login. Uploading over an older Alpine install upgrades the schema automatically (e.g. 1.0.0 &rarr; 1.0.1 newsletter double-opt-in columns and settings).</p>
     <ol>
         <li>Backup your database and files.</li>
         <li>Upload the package into your store, preserving paths:
             <ul>
                 <li>Merge <code>includes/</code> into your catalog <code>includes/</code> directory.</li>
+                <li>Merge <code>email/</code> into your catalog <code>email/</code> directory (confirmation email template).</li>
                 <li>Merge the contents of <code>YOUR_ADMIN/</code> into your <strong>renamed</strong> admin directory (whatever you named it during Zen Cart install).</li>
             </ul>
         </li>
         <li>Log into Zen Cart Admin. The installer runs automatically and adds <strong>Tools &gt; Alpine Template</strong>.</li>
         <li>Go to <strong>Tools &gt; Template Selection</strong> and select <strong>Alpine</strong>.</li>
-        <li>Open <strong>Tools &gt; Alpine Template</strong> and configure colors, modules, and icons.</li>
+        <li>Open <strong>Tools &gt; Alpine Template</strong> and configure colors, modules, newsletter, and icons.</li>
         <li>Create Banner Manager groups for the homepage slideshow, promo banners, and Instagram gallery (see below).</li>
     </ol>
     <blockquote>
@@ -270,8 +273,14 @@
 
     <h3 id="tab-footer">Footer</h3>
     <ul>
-        <li><strong>Footer Newsletter:</strong> Show or hide the newsletter signup form.</li>
         <li><strong>Footer Social:</strong> Show or hide the social icon bar (icons still need URLs under Header).</li>
+    </ul>
+
+    <h3 id="tab-newsletter">Newsletter</h3>
+    <ul>
+        <li><strong>Footer Newsletter:</strong> Show or hide the footer signup form.</li>
+        <li><strong>Newsletter Double Opt-In:</strong> When enabled (default), new signups stay <em>Pending</em> until the visitor confirms via email link. Recommended for GDPR / anti-spam compliance. When disabled, signups are marked <em>Confirmed</em> immediately.</li>
+        <li><strong>Subscribers list:</strong> Table of emails with status (Pending / Confirmed), date added, date confirmed, and a Remove action.</li>
     </ul>
 
     <h3 id="tab-version">Version</h3>
@@ -325,11 +334,23 @@
     <h3 id="checkout">Cart &amp; Checkout</h3>
     <p>Custom templates cover shopping cart, shipping, payment, confirmation, and success, plus login, create account, account history, address book, contact, and search. Checkout uses a two-column layout with a sticky Order Summary module.</p>
 
+    <h3 id="footer-newsletter">Footer Newsletter</h3>
+    <p>Footer signup is handled by the auto-loaded observer <code>includes/classes/observers/auto.alpine_newsletter.php</code> (no core edits).</p>
+    <ul>
+        <li>Form posts to <code>action=alpine_subscribe</code> with CSRF token + email.</li>
+        <li>Addresses are stored in <code>{prefix}alpine_newsletter</code> (<code>pending</code> or <code>confirmed</code>, optional confirm token, timestamps).</li>
+        <li><strong>Double opt-in on:</strong> inserts/updates as pending, emails a confirmation link (<code>action=alpine_confirm_subscribe&amp;token=&hellip;</code>) using <code>email/email_template_alpine_newsletter_confirm.html</code>, then marks confirmed when the link is used.</li>
+        <li><strong>Double opt-in off:</strong> marks confirmed immediately.</li>
+        <li>On successful confirm (or immediate subscribe), matching rows in <code>customers</code> get <code>customers_newsletter = 1</code> for that email address.</li>
+        <li>Already-confirmed emails show an &ldquo;already subscribed&rdquo; message; invalid tokens show an error message.</li>
+    </ul>
+    <p>Manage subscribers and the double-opt-in toggle under <strong>Tools &gt; Alpine Template &gt; Newsletter</strong>.</p>
+
     <h3 id="footer-social">Footer, Socials &amp; Payment Icons</h3>
     <ul>
         <li>Social bar, Instagram gallery, support / delivery / returns infobar.</li>
         <li>Shop links (root categories + New Arrivals), Company (EZ-Pages footer bar), Customer links.</li>
-        <li>Newsletter form, address/phone, copyright, and selected payment SVGs from <code>includes/templates/alpine/svgs/</code>.</li>
+        <li>Newsletter form (when enabled), address/phone, copyright, and selected payment SVGs from <code>includes/templates/alpine/svgs/</code>.</li>
     </ul>
 
     <h2 id="customization">Customization <a href="#top" class="back-to-top">&uarr; top</a></h2>
@@ -352,7 +373,8 @@
         <li><strong>Wrong admin folder:</strong> Files under <code>YOUR_ADMIN/</code> must land in your real admin directory name, not a folder literally named <code>YOUR_ADMIN</code>.</li>
         <li><strong>Delivery / Returns tabs empty:</strong> Create <code>define_productinfo_delivery.php</code> and <code>define_productinfo_returns.php</code> under the language <code>html_includes</code> path.</li>
         <li><strong>Side columns missing on listings:</strong> Enable Shop Filters and ensure Layout Boxes are assigned for the <code>alpine</code> template.</li>
-        <li><strong>Footer newsletter:</strong> The installer creates the <code>alpine_newsletter</code> table and the form posts to <code>action=alpine_subscribe</code>. A catalog action listener to persist subscriptions is not included in this package yet - leave the form disabled or wire a handler before relying on it in production.</li>
+        <li><strong>Confirmation email not arriving:</strong> Ensure store email transport works, that <code>email/email_template_alpine_newsletter_confirm.html</code> was uploaded, and that Double Opt-In is enabled under the Newsletter tab. Check spam folders for the confirm message.</li>
+        <li><strong>Upgrade from 1.0.0:</strong> Log into Admin after uploading 1.0.1 files so the installer can add newsletter columns and the double-opt-in setting.</li>
     </ul>
 
     <h2 id="sources-credits">Sources and Credits <a href="#top" class="back-to-top">&uarr; top</a></h2>

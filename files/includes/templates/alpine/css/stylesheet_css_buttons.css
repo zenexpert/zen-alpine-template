@@ -1,0 +1,58 @@
+/**
+ * Alpine CSS buttons - keep cssButton and cssButtonHover the same size.
+ * Prevents layout jump when Zen Cart swaps classes on mouseover.
+ */
+.button,
+input.button,
+input.cssButton,
+input.cssButtonHover,
+span.cssButton,
+span.cssButtonHover {
+  display: inline-block;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  vertical-align: middle;
+}
+input.submit_button,
+input.cssButton.submit_button,
+.tpl_alpine .centerColumn .cssButton.submit_button,
+.tpl_alpine .centerColumn input.cssButton,
+.tpl_alpine .centerColumn input.cssButtonHover {
+  background-color: #101010 !important;
+  border: 1px solid #101010 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+input.submit_button:hover,
+input.cssButtonHover,
+.tpl_alpine .centerColumn .cssButton.submit_button:hover,
+.tpl_alpine .centerColumn input.cssButtonHover {
+  background-color: #000 !important;
+  border-color: #000 !important;
+  color: #fff !important;
+  cursor: pointer;
+}
+span.normal_button {
+  background-color: #101010;
+  border: 1px solid #101010;
+  color: #fff;
+}
+span.normal_button:hover,
+span.cssButtonHover.normal_button {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+}
+span.button_sold_out,
+span.button_sold_out:hover {
+  background: #8b0000;
+  color: #ffffff;
+}

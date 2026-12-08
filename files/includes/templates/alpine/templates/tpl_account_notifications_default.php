@@ -17,7 +17,7 @@ if (!defined('IS_ADMIN_FLAG')) {
 <section class="container py-5 alpine-inner-page alpine-account-page" id="accountNotifications">
   <h1 class="display-6 fw-bold mb-4"><?= HEADING_TITLE ?></h1>
   <div class="border rounded-3 p-4 p-md-5 bg-white">
-    <?= tpl_account_notifications_default . phpzen_draw_form('account_notifications', zen_href_link(FILENAME_ACCOUNT_NOTIFICATIONS, '', 'SSL'), 'post', 'class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
+    <?= zen_draw_form('account_notifications', zen_href_link(FILENAME_ACCOUNT_NOTIFICATIONS, '', 'SSL'), 'post', 'class="alpine-form"') . zen_draw_hidden_field('action', 'process') ?>
     <p class="text-muted mb-4"><?= MY_NOTIFICATIONS_DESCRIPTION ?></p>
 
     <h2 class="h5 fw-bold mb-3"><?= GLOBAL_NOTIFICATIONS_TITLE ?></h2>

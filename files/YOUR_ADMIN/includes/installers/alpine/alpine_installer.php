@@ -10,7 +10,7 @@ if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
 }
 
-const ALPINE_INSTALLER_TARGET_VERSION = '1.0.0';
+const ALPINE_INSTALLER_TARGET_VERSION = '1.0.1';
 
 /**
  * @return array{ok:bool,from:string,to:string,changed:bool}

@@ -353,6 +353,9 @@
   .alpine-navbar .alpine-megamenu-list .dropdown-item {
     display: block;
   }
+  .alpine-navbar .alpine-megamenu-divider {
+    display: none; /* desktop uses continuous columns; View All stays in flow */
+  }
   .alpine-navbar .alpine-megamenu-banner {
     display: flex;
     flex: 0 0 30%;

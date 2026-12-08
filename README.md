@@ -1,12 +1,12 @@
 # Alpine Template for Zen Cart
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Platform:** Zen Cart 2.2.2 (Zen Cart 2.x)  
 **Architecture:** Bootstrap 5 storefront template + admin auto-installer  
 
 > **Disclaimer:** Please note that this template is installed and used at your own risk. If you are unsure of how to complete the installation procedure documented below, please seek support in the official Forum section (keep in mind Forums are public and work on voluntary basis) or contact me for paid assistance. ZenExpert takes no responsibility for problems related to the installation or use of this template.
 
-Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pixel Rocket's free Alpine HTML ecommerce theme. It ships with catalog, account, cart, and checkout templates, a header mini-cart, homepage modules driven by Banner Manager, and a dedicated **Tools → Alpine Template** control panel. Upload the files, log into Admin once, select Alpine as the active template, and configure appearance from the Tools menu — no core file edits required.
+Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pixel Rocket's free Alpine HTML ecommerce theme. It ships with catalog, account, cart, and checkout templates, a header mini-cart, homepage modules driven by Banner Manager, a footer newsletter with optional double opt-in, and a dedicated **Tools → Alpine Template** control panel. Upload the files, log into Admin once, select Alpine as the active template, and configure appearance from the Tools menu — no core file edits required.
 
 ## Table of Contents
 - [Installation](#installation)
@@ -17,6 +17,7 @@ Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pix
   - [Homepage](#homepage)
   - [Shop](#shop)
   - [Footer](#footer)
+  - [Newsletter](#newsletter)
   - [Version](#version)
 - [Features & Usage](#features--usage)
   - [Homepage Modules](#homepage-modules)
@@ -24,6 +25,7 @@ Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pix
   - [Header, Search & Cart Offcanvas](#header-search--cart-offcanvas)
   - [Product Pages & Listings](#product-pages--listings)
   - [Cart & Checkout](#cart--checkout)
+  - [Footer Newsletter](#footer-newsletter)
   - [Footer, Socials & Payment Icons](#footer-socials--payment-icons)
 - [Customization](#customization)
 - [Common Issues](#common-issues)
@@ -34,15 +36,16 @@ Alpine is a modern Bootstrap 5 storefront template for Zen Cart, ported from Pix
 
 ## Installation
 
-Alpine is a classic Zen Cart template drop-in (not an encapsulated `zc_plugins` plugin). An admin auto-installer registers the Tools menu entry and creates configuration keys, layout-box rows, and a newsletter table on first admin login.
+Alpine is a classic Zen Cart template drop-in (not an encapsulated `zc_plugins` plugin). An admin auto-installer registers the Tools menu entry and creates configuration keys, layout-box rows, and the newsletter table on first admin login. Uploading over an older Alpine install upgrades the schema automatically (e.g. 1.0.0 → 1.0.1 newsletter double-opt-in columns and settings).
 
 1. Backup your database and files.
 2. Upload the package into your store, preserving paths:
    - Merge `includes/` into your catalog `includes/` directory.
+   - Merge `email/` into your catalog `email/` directory (confirmation email template).
    - Merge the contents of `YOUR_ADMIN/` into your **renamed** admin directory (whatever you named it during Zen Cart install).
 3. Log into Zen Cart Admin. The installer runs automatically and adds **Tools → Alpine Template**.
 4. Go to **Tools → Template Selection** and select **Alpine**.
-5. Open **Tools → Alpine Template** and configure colors, modules, and icons.
+5. Open **Tools → Alpine Template** and configure colors, modules, newsletter, and icons.
 6. Create Banner Manager groups for the homepage slideshow, promo banners, and Instagram gallery (see below).
 
 > Settings live under **Tools → Alpine Template** only. The installer creates a Configuration group named "Alpine Template" but keeps it hidden so you do not manage these keys from Configuration.
@@ -86,8 +89,12 @@ All Alpine-specific options are edited at **Tools → Alpine Template** (*Alpine
 *   **Product Share:** Facebook / X / Pinterest share links on the product page.
 
 ### Footer
-*   **Footer Newsletter:** Show or hide the newsletter signup form.
 *   **Footer Social:** Show or hide the social icon bar (icons still need URLs under Header).
+
+### Newsletter
+*   **Footer Newsletter:** Show or hide the footer signup form.
+*   **Newsletter Double Opt-In:** When enabled (default), new signups stay *Pending* until the visitor confirms via email link. Recommended for GDPR / anti-spam compliance. When disabled, signups are marked *Confirmed* immediately.
+*   **Subscribers list:** Table of emails with status (Pending / Confirmed), date added, date confirmed, and a Remove action.
 
 ### Version
 Read-only installed version, about text, and links to the ZenExpert template page and changelog.
@@ -132,10 +139,22 @@ Zen Cart limits `banners_group` to **15 characters**. Defaults:
 ### Cart & Checkout
 Custom templates cover shopping cart, shipping, payment, confirmation, and success, plus login, create account, account history, address book, contact, and search. Checkout uses a two-column layout with a sticky Order Summary module.
 
+### Footer Newsletter
+Footer signup is handled by the auto-loaded observer `includes/classes/observers/auto.alpine_newsletter.php` (no core edits).
+
+*   Form posts to `action=alpine_subscribe` with CSRF token + email.
+*   Addresses are stored in `{prefix}alpine_newsletter` (`pending` or `confirmed`, optional confirm token, timestamps).
+*   **Double opt-in on:** inserts/updates as pending, emails a confirmation link (`action=alpine_confirm_subscribe&token=…`) using `email/email_template_alpine_newsletter_confirm.html`, then marks confirmed when the link is used.
+*   **Double opt-in off:** marks confirmed immediately.
+*   On successful confirm (or immediate subscribe), matching rows in `customers` get `customers_newsletter = 1` for that email address.
+*   Already-confirmed emails show an “already subscribed” message; invalid tokens show an error message.
+
+Manage subscribers and the double-opt-in toggle under **Tools → Alpine Template → Newsletter**.
+
 ### Footer, Socials & Payment Icons
 *   Social bar, Instagram gallery, support / delivery / returns infobar.
 *   Shop links (root categories + New Arrivals), Company (EZ-Pages footer bar), Customer links.
-*   Newsletter form, address/phone, copyright, and selected payment SVGs from `includes/templates/alpine/svgs/`.
+*   Newsletter form (when enabled), address/phone, copyright, and selected payment SVGs from `includes/templates/alpine/svgs/`.
 
 ## Customization
 
@@ -159,7 +178,8 @@ Standard Zen Cart pattern: copy files under `includes/templates/alpine/`, or use
 *   **Wrong admin folder:** Files under `YOUR_ADMIN/` must land in your real admin directory name, not a folder literally named `YOUR_ADMIN`.
 *   **Delivery / Returns tabs empty:** Create `define_productinfo_delivery.php` and `define_productinfo_returns.php` under the language `html_includes` path.
 *   **Side columns missing on listings:** Enable Shop Filters and ensure Layout Boxes are assigned for the `alpine` template.
-*   **Footer newsletter:** The installer creates the `alpine_newsletter` table and the form posts to `action=alpine_subscribe`. A catalog action listener to persist subscriptions is not included in this package yet — leave the form disabled or wire a handler before relying on it in production.
+*   **Confirmation email not arriving:** Ensure store email transport works, that `email/email_template_alpine_newsletter_confirm.html` was uploaded, and that Double Opt-In is enabled under the Newsletter tab. Check spam folders for the confirm message.
+*   **Upgrade from 1.0.0:** Log into Admin after uploading 1.0.1 files so the installer can add newsletter columns and the double-opt-in setting.
 
 ## Sources and Credits
 * Storefront design/CSS/JS theme assets are derived from Pixel Rocket's free **Alpine** Bootstrap 5 HTML ecommerce template (MIT). See `includes/templates/alpine/NOTICE` for the full MIT notice and upstream links.
